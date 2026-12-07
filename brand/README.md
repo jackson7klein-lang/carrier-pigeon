@@ -9,7 +9,8 @@ The look of the Carrier Pigeon brand, in one place. Use this when making anythin
 
 | File | What it is | Use it for |
 |---|---|---|
-| `carrier-pigeon-logo.png` | Full logo: envelope + name | Anywhere you show the brand on a white or light background |
+| `carrier-pigeon-logo.png` | Full logo: envelope + name (original, with white space around it) | The master file to keep |
+| `carrier-pigeon-logo-transparent.png` | Full logo, trimmed, see-through background | The website header and footer; anywhere on a white or light background |
 | `carrier-pigeon-icon.png` | Envelope only, see-through background | Small spaces: browser tab icon, social profile picture, app icon |
 
 **How the logo is built** (so it can be rebuilt as live text, like on the website):
