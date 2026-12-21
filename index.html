@@ -364,5 +364,37 @@ document.addEventListener('cp:lang',start);
 start();
 })();
 </script>
+<script>
+/* French hero: centre the hero image on the line "pour que tu puisses" */
+(function(){
+var h1=document.querySelector('.hero h1'),img=document.querySelector('.hero img');
+if(!h1||!img)return;
+var KEY='pour que tu puisses';
+function lineRect(){
+  var w=document.createTreeWalker(h1,NodeFilter.SHOW_TEXT),n;
+  while((n=w.nextNode())){
+    var i=n.data.indexOf(KEY);
+    if(i<0)continue;
+    var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+KEY.length);
+    return r.getClientRects()[0]||null;
+  }
+  return null;
+}
+function align(){
+  img.style.transform='';
+  if(window.cpLang!=='fr'||getComputedStyle(img).display==='none')return;
+  var line=lineRect();if(!line)return;
+  var box=img.getBoundingClientRect();
+  var dy=(line.top+line.height/2)-(box.top+box.height/2);
+  img.style.transform='translateY('+Math.round(dy)+'px)';
+}
+document.addEventListener('cp:lang',function(){requestAnimationFrame(align);});
+addEventListener('resize',align);
+addEventListener('load',align);
+h1.addEventListener('animationend',align);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(align);
+align();
+})();
+</script>
 </body>
 </html>
