@@ -116,6 +116,12 @@ section img{max-width:100%}
 header .nav-links a,header .btn{white-space:nowrap}
 /* French nav labels are longer: drop the text links a bit earlier so the header stays on one row */
 @media (max-width:1080px){html[lang=fr-CA] .nav-links{display:none!important}}
+/* hero image: top teal dash level with the top of the headline's first line
+   (26px = space above the h1 less a small optical tweak, .217em = cap top within the line, 8.75% = dash offset inside the image) */
+@media (min-width:861px){
+.hero .grid2{align-items:start!important}
+.hero img{margin-top:calc(26px + .217 * clamp(36px, 4.7vw, 60px) - 8.75%)}
+}
 @media (max-width:860px){
 .grid2,.grid3,.grid4{grid-template-columns:1fr}
 h1{font-size:42px}
